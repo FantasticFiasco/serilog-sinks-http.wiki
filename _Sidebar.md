@@ -11,5 +11,5 @@
 - [[Event formatters]]
 - [[Batch formatters]]
 
-## [Integration]
+## Integration
 - [[Elastic Stack]]

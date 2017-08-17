@@ -1,1 +1,13 @@
-TODO
+The non-durable HTTP sink will send log events using HTTP POST over the network. A non-durable sink will lose data after a system or process restart.
+
+## Arguments
+
+The following arguments are available when creating a HTTP sink.
+
+- `requestUri` - The URI the request is sent to.
+- `batchPostingLimit` - The maximum number of events to post in a single batch. Default value is 1000.
+- `period` - The time to wait between checking for event batches. Default value is 2 seconds.
+- `textFormatter` - The formatter rendering individual log events into text, for example JSON. Default value is `NormalRenderedTextFormatter`.
+- `batchFormatter` - The formatter batching multiple log events into a payload that can be sent over the network. Default value is `DefaultBatchFormatter`.
+- `restrictedToMinimumLevel` - The minimum level for events passed through the sink. Default value is `LevelAlias.Minimum`.
+- `httpClient` - A custom `IHttpClient` implementation. Default value is `HttpClient`.
