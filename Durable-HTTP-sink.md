@@ -1,5 +1,34 @@
 The durable HTTP sink will send log events using HTTP POST over the network. A durable sink will persist log events on disk before sending them, thus protecting against data loss after a system or process restart.
 
+## Example
+
+```csharp
+ILogger log = new LoggerConfiguration()
+  .MinimumLevel.Verbose()
+  .WriteTo.DurableHttp("www.mylogs.com")
+  .CreateLogger();
+
+log.Information("Logging {@Heartbeat} from {Computer}", heartbeat, computer);
+```
+
+Used in conjunction with [Serilog.Settings.Configuration](https://github.com/serilog/serilog-settings-configuration) the same sink can be configured in the following way:
+
+```json
+{
+  "Serilog": {
+    "MinimumLevel": "Verbose",
+    "WriteTo": [
+      {
+        "Name": "DurableHttp",
+        "Args": {
+          "requestUri": "www.mylogs.com"
+        } 
+      }
+    ]
+  }
+}
+```
+
 ## Arguments
 
 The following arguments are available when creating a durable HTTP sink.
