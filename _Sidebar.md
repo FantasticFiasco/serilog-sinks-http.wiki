@@ -11,7 +11,7 @@
 - [[Event formatters]]
 - [[Batch formatters]]
 
-## Debugging and diagnostics
+## Diagnostics
 
 - [[Self-help]]
 
