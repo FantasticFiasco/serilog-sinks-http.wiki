@@ -11,5 +11,6 @@
 - [[Event formatters]]
 - [[Batch formatters]]
 
-## Integration
+## Digging deeper
+- [[Debugging and diagnostics]]
 - [[Elastic Stack]]
