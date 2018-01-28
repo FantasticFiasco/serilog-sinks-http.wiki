@@ -111,7 +111,7 @@ The formatter is configured with a custom namespace, in this example `Foo.Bar`, 
 
 Enriched properties are serialized into `Properties`, not into the namespace, and the motivation behind this is that enriched properties often are the result of shared enrichers.
 
-Whether the message is rendered is configurable, and is by default enabled.
+The message is rendered by default, but can be configured to be omitted.
 
 ```json
 {
