@@ -104,3 +104,32 @@ The compact formatter adheres to the following rules:
   "Computer": "Workstation"
 }
 ```
+
+## Event formatter 5 - `NamespacedTextFormatter`
+
+The formatter is configured with a custom namespace, in this example `Foo.Bar`, and the message properties are serialized into this namespace. This formatting type is suited for a micro-service architecture where log events are sent to the Elastic Stack. The namespace reduces the risk of two services logging properties with identical names but with different types, which the Elastic Stack doesn't support.
+
+Enriched properties are serialized into `Properties`, not into the namespace, and the motivation behind this is that enriched properties often are the result of shared enrichers.
+
+The message is rendered by default, but can be configured to be omitted.
+
+```json
+{
+  "Timestamp": "2016-11-03T00:09:11.4899425+01:00",
+  "Level": "Information",
+  "MessageTemplate": "Logging {@Heartbeat} from {Computer}",
+  "RenderedMessage": "Logging { UserName: \"Mike\", UserDomainName: \"Home\" } from \"Workstation\"",
+  "Properties": {
+    "ThreadId": 1234,
+    "Foo": {
+      "Bar": {
+        "Heartbeat": {
+          "UserName": "Mike",
+          "UserDomainName": "Home"
+        },
+        "Computer": "Workstation"
+      }
+    }
+  }
+}
+```
