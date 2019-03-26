@@ -11,6 +11,10 @@
 - [[Event formatters]]
 - [[Batch formatters]]
 
+## Configuration
+
+- [[Custom HTTP client]]
+
 ## Diagnostics
 
 - [[Self-help]]
