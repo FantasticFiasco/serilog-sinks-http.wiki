@@ -4,8 +4,8 @@
 
 - [[HTTP sink]]
 - Durable HTTP sinks
-  - [File size rolled sink](https://raw.githubusercontent.com/wiki/FantasticFiasco/serilog-sinks-http/Durable-HTTP-file-size-rolled-sink.md)
-  - [Time rolled sink](https://raw.githubusercontent.com/wiki/FantasticFiasco/serilog-sinks-http/Durable-HTTP-time-rolled-sink.md)
+  - [File size rolled sink](https://github.com/FantasticFiasco/serilog-sinks-http/wiki/Durable-HTTP-file-size-rolled-sink)
+  - [Time rolled sink](https://github.com/FantasticFiasco/serilog-sinks-http/wiki/Durable-HTTP-time-rolled-sink)
 
 ## Formatters
 
