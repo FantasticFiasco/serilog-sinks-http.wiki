@@ -3,9 +3,8 @@
 ## Sink types
 
 - [[HTTP sink]]
-- Durable HTTP sinks
-  - [File size rolled sink](https://github.com/FantasticFiasco/serilog-sinks-http/wiki/Durable-HTTP-file-size-rolled-sink)
-  - [Time rolled sink](https://github.com/FantasticFiasco/serilog-sinks-http/wiki/Durable-HTTP-time-rolled-sink)
+- [[Durable file size rolled HTTP sink]]
+- [[Durable time rolled HTTP sink]]
 
 ## Formatters
 
