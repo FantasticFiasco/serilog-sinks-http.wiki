@@ -3,7 +3,7 @@
 ## Sink types
 
 - [[HTTP sink]]
-- Durable HTTP sink
+- Durable HTTP sinks
   - [[Durable HTTP file size rolled]]
   - [[Durable HTTP time rolled]]
 
