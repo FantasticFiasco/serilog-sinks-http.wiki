@@ -4,8 +4,8 @@
 
 - [[HTTP sink]]
 - Durable HTTP sink
-  - [[File size rolled]]
-  - [[Time rolled]]
+  - [[Durable HTTP file size rolled]]
+  - [[Durable HTTP time rolled]]
 
 ## Formatters
 
