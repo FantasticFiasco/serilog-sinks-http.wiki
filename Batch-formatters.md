@@ -1,4 +1,4 @@
-The batch formatter has the responsibility of batching a sequence of log events into a single payload that can be sent over the network. It does not care about individual log event formatting but instead focuses on how these events are serialized together into a single HTTP request. 
+The batch formatter has the responsibility of batching a sequence of log events into a single payload that can be sent over the network. It does not care about individual log event formatting but instead focuses on how these events are serialized together into a single HTTP request.
 
 The sink comes pre-loaded with two JSON based batch formatters where `DefaultBatchFormatter` is the default. You can decide to configure your sink to use any of these two, or write your own by implementing `IBatchFormatter`.
 
@@ -50,7 +50,7 @@ A sequence of log events are stored in a JSON object under a property called `ev
 
 ## Batch formatter 2 - `ArrayBatchFormatter`
 
-A sequence of log events are stored as a JSON array. This formatter is compatible with the Logstash HTTP input plugin configured to use the JSON codec. 
+A sequence of log events are stored as a JSON array. This formatter is compatible with the Logstash HTTP input plugin configured to use the JSON codec.
 
 ```json
 [

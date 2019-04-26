@@ -22,7 +22,7 @@ Used in conjunction with [Serilog.Settings.Configuration](https://github.com/ser
         "Name": "Http",
         "Args": {
           "requestUri": "www.mylogs.com"
-        } 
+        }
       }
     ]
   }
