@@ -37,7 +37,7 @@ The following arguments are available when creating a durable HTTP sink using ti
 
 - `requestUri` - The URI the request is sent to.
 - `bufferPathFormat` - The relative or absolute path format for a set of files that will be used to buffer events until they can be successfully sent over the network. Default value is `"Buffer-{Date}.json"`. To use file rotation that is on an 30 or 60 minute interval pass `"Buffer-{HalfHour}.json"` or `"Buffer-{Hour}.json"`.
-- `bufferFileSizeLimitBytes` - The maximum size, in bytes, to which the buffer log file for a specific date will be allowed to grow. By default no limit will be applied.
+- `bufferFileSizeLimitBytes` - The approximate maximum size, in bytes, to which a buffer file for a specific time interval will be allowed to grow. By default no limit will be applied.
 - `retainedBufferFileCountLimit` - The maximum number of buffer files that will be retained, including the current buffer file. Under normal operation only 2 files will be kept, however if the log server is unreachable, the number of files specified by `retainedBufferFileCountLimit` will be kept on the file system. For unlimited retention, pass `null`. Default value is 31.
 - `batchPostingLimit` - The maximum number of events to post in a single batch. Default value is 1000.
 - `period` - The time to wait between checking for event batches. Default value is 2 seconds.
