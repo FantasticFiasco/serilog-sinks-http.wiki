@@ -14,6 +14,7 @@
 
 ## Configuration
 
+- [[Application settings]]
 - [[Custom HTTP client]]
 
 ## Diagnostics
