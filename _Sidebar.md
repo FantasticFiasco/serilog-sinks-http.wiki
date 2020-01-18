@@ -19,7 +19,7 @@
 
 ## Diagnostics
 
-- [[Self-help]]
+- [[Common problems]]
 
 ## Integration
 
