@@ -38,6 +38,7 @@ The following arguments are available when creating a durable HTTP sink using fi
 - `requestUri` - The URI the request is sent to.
 - `bufferBaseFileName` - The relative or absolute path for a set of files that will be used to buffer events until they can be successfully transmitted across the network. Individual files will be created using the pattern "`bufferBaseFileName`*.json", which should not clash with any other file names in the same directory. Default value is "Buffer".
 - `bufferFileSizeLimitBytes` - The approximate maximum size, in bytes, to which a buffer file will be allowed to grow. For unrestricted growth, pass null. The default is 1 GB. To avoid writing partial events, the last event within the limit will be written in full even if it exceeds the limit.
+- `bufferFileShared` - Allow the buffer file to be shared by multiple processes. Default value is false.
 - `retainedBufferFileCountLimit` - The maximum number of buffer files that will be retained, including the current buffer file. Under normal operation only 2 files will be kept, however if the log server is unreachable, the number of files specified by `retainedBufferFileCountLimit` will be kept on the file system. For unlimited retention, pass null. Default value is 31.
 - `batchPostingLimit` - The maximum number of events to post in a single batch. Default value is 1000.
 - `period` - The time to wait between checking for event batches. Default value is 2 seconds.
