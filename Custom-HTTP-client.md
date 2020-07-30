@@ -64,7 +64,7 @@ With the custom client in place, we specify it when configuring the sink.
 ILogger logger = new LoggerConfiguration()
   .WriteTo.Http(
     "www.mylogs.com",
-    httpClient: new BasicAuthenticatedHttpClient("username", "password"))
+    httpClient: new BasicAuthenticatedHttpClient("<username>", "<password>"))
   .CreateLogger();
 ```
 
