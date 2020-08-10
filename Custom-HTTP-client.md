@@ -1,4 +1,4 @@
-The HTTP client has the responsibility of sending log events over the network to a receiving log server. The default client works in many circumstances, but some log servers might place certain requirements on the sender. Perhaps a certain HTTP header is required, or the log server is using a self signed certificate?
+The HTTP client is responsible for sending log events over the network to a receiving log server. The default client works in many circumstances, but some log servers might place certain requirements on the sender. Perhaps a certain HTTP header is required, or the log server is using a self signed certificate?
 
 This sink is supporting these cases by letting you provide your own implementation of `IHttpClient`, defined below.
 
