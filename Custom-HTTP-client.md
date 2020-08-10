@@ -102,31 +102,11 @@ To create a non-durable HTTP sink one has to write the following JSON to `appset
 
 `<namespace>` and `<assembly>` are placeholders for the namespace and assembly name, and together with the class name they uniquely describe where to find the custom HTTP client.
 
-That's it! We now have a custom HTTP client that supports basic authentication and a sink configuration defined using application settings. We are done, it's time for coffee.
+That's it! We now have a custom HTTP client that supports basic authentication and a sink configuration defined using application settings. We're done, it's time for coffee.
 
 ### Configure sink using source code
 
-The following configuration of the sink in source code will define the custom HTTP client as well as
-
-
-
-
-
-
-
-
-```json
-{
-  "logServer": {
-    "username": "<username>",
-    "password": "<password>"
-  }
-}
-```
-
-
-
-With the custom client in place, we specify it when configuring the sink.
+Lets imagine you are defining the sinks in source code. The following code will configure a non-duable HTTP sink to use a custom HTTP client.
 
 ```csharp
 var configuration = new ConfigurationBuilder()
@@ -141,8 +121,17 @@ ILogger logger = new LoggerConfiguration()
   .CreateLogger();
 ```
 
-And now we are done, requests to the log server are basic authenticated!
+The credentials required by `BasicAuthenticatedHttpClient` can be found in the application settings, called `appsettings.json`.
 
+```json
+{
+  "logServer": {
+    "username": "<username>",
+    "password": "<password>"
+  }
+}
+```
 
+`<username>` and `<password>` are placeholders for your log server credentials. Their keys are `logServer:username` and `logServer:password`, and you might remember them because they are defined in `BasicAuthenticatedHttpClient` as the source for the credentials.
 
-
+That's it! We now have a custom HTTP client that supports basic authentication and a sink configuration defined in source code. We're done, it's time for coffee.
