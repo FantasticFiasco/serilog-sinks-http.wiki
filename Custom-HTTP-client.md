@@ -26,8 +26,7 @@ public interface IHttpClient : IDisposable
 
 ## Example: The basic authenticated HTTP client
 
-Close your eyes and imagine we have a log server that requires [basic authentication](
-https://en.wikipedia.org/wiki/Basic_access_authentication). The default HTTP client does not support any authentication protocol, which would force us to implement a custom client. It is not as hard as it sounds, it only means that we have to implement `IHttpClient` and provide the implementation to the sink.
+Close your eyes and imagine we have a log server that requires [basic authentication](https://en.wikipedia.org/wiki/Basic_access_authentication). The default HTTP client does not support any authentication protocol, which would force us to implement a custom client. This is not difficult, what we have to do is to implement the interface `IHttpClient` and provide the implementation to the sink.
 
 Lets start with the implementation. Below is the code required to authenticate the sender to the log server.
 
@@ -43,6 +42,8 @@ public class BasicAuthenticatedHttpClient : IHttpClient
 
   public void Configure(IConfiguration configuration)
   {
+    // The keys will probably have to be changed in case you copy/paste the class. The keys defined
+    // here match the application settings defined below.
     var username = configuration["logServer:username"];
     var password = configuration["logServer:password"];
 
@@ -57,9 +58,60 @@ public class BasicAuthenticatedHttpClient : IHttpClient
 }
 ```
 
-### Configure sink using source code
+The custom HTTP client is implemented, lets continue with the sink configuration.
 
 ### Configure sink using application settings
+
+Lets imagine you are defining the sinks in application settings. The glue between Serilog and the application settings is a NuGet package called [Serilog.Settings.Configuration](https://www.nuget.org/packages/Serilog.Settings.Configuration/). With the package added you can write the following code to configure the sink.
+
+```csharp
+var configuration = new ConfigurationBuilder()
+  .AddJsonFile("appsettings.json")
+  .Build();
+
+var logger = new LoggerConfiguration()
+  .ReadFrom.Configuration(configuration)
+  .CreateLogger();
+```
+
+*Serilog.Settings.Configuration* will analyze the application settings, in this case a JSON file called `appsettings.json`, and create the sinks accordingly.
+
+To create a non-durable HTTP sink one has to write the following JSON to `appsettings.json`.
+
+```json
+{
+  "logServer": {
+    "username": "<username>",
+    "password": "<password>"
+  },
+  "Serilog": {
+    "WriteTo": [
+      {
+        "Name": "Http",
+        "Args": {
+          "requestUri": "https://www.mylogs.com",
+          "httpClient": "<namespace>.BasicAuthenticatedHttpClient, <assembly>"
+        }
+      }
+    ]
+  }
+}
+```
+
+`<username>` and `<password>` are placeholders for your log server credentials. Their keys are `logServer:username` and `logServer:password`, and you might remember them because they are defined in `BasicAuthenticatedHttpClient` as the source for the credentials.
+
+`<namespace>` and `<assembly>` are placeholders for the namespace and assembly name, and together with the class name they uniquely describe where to find the custom HTTP client.
+
+That's it! We now have a custom HTTP client that supports basic authentication and a sink configuration defined using application settings. We are done, it's time for coffee.
+
+### Configure sink using source code
+
+The following configuration of the sink in source code will define the custom HTTP client as well as
+
+
+
+
+
 
 
 
@@ -91,32 +143,6 @@ ILogger logger = new LoggerConfiguration()
 
 And now we are done, requests to the log server are basic authenticated!
 
-```json
-{
-  "logServer": {
-    "username": "<username>",
-    "password": "<password>"
-  },
-  "Serilog": {
-    "WriteTo": [
-      {
-        "Name": "Http",
-        "Args": {
-          "requestUri": "https://www.mylogs.com",
-          "httpClient": "MyNamespace.BasicAuthenticatedHttpClient, MyAssembly"
-        }
-      }
-    ]
-  }
-}
-```
 
-```csharp
-var configuration = new ConfigurationBuilder()
-  .AddJsonFile("appsettings.json")
-  .Build();
 
-var logger = new LoggerConfiguration()
-  .ReadFrom.Configuration(configuration)
-  .CreateLogger();
-```
+
