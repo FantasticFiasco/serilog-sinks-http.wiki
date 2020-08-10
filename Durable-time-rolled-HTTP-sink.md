@@ -7,7 +7,7 @@ The buffer files will use a rolling behavior defined by the time interval specif
 ```csharp
 ILogger log = new LoggerConfiguration()
   .MinimumLevel.Verbose()
-  .WriteTo.DurableHttpUsingTimeRolledBuffers("www.mylogs.com")
+  .WriteTo.DurableHttpUsingTimeRolledBuffers("https://www.mylogs.com")
   .CreateLogger();
 
 log.Information("Logging {@Heartbeat} from {Computer}", heartbeat, computer);
@@ -23,7 +23,7 @@ Used in conjunction with [Serilog.Settings.Configuration](https://github.com/ser
       {
         "Name": "DurableHttpUsingTimeRolledBuffers",
         "Args": {
-          "requestUri": "www.mylogs.com"
+          "requestUri": "https://www.mylogs.com"
         }
       }
     ]

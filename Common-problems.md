@@ -20,9 +20,9 @@ Sending log events over the network is an asynchronous operation. Mainly because
 
 Before terminating the console application, make sure to flush Serilog.
 
-```cs
+```csharp
 ILogger log = new LoggerConfiguration()
-  .WriteTo.Http("http://www.mylogs.com")
+  .WriteTo.Http("https://www.mylogs.com")
   .CreateLogger();
 
 log.Information("Hello!");

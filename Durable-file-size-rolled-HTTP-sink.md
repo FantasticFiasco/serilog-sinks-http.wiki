@@ -7,7 +7,7 @@ The buffer files will use a rolling behavior defined by the file size specified 
 ```csharp
 ILogger log = new LoggerConfiguration()
   .MinimumLevel.Verbose()
-  .WriteTo.DurableHttpUsingFileSizeRolledBuffers("www.mylogs.com")
+  .WriteTo.DurableHttpUsingFileSizeRolledBuffers("https://www.mylogs.com")
   .CreateLogger();
 
 log.Information("Logging {@Heartbeat} from {Computer}", heartbeat, computer);
@@ -23,7 +23,7 @@ Used in conjunction with [Serilog.Settings.Configuration](https://github.com/ser
       {
         "Name": "DurableHttpUsingFileSizeRolledBuffers",
         "Args": {
-          "requestUri": "www.mylogs.com"
+          "requestUri": "https://www.mylogs.com"
         }
       }
     ]

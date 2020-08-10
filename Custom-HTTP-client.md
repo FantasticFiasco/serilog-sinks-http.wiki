@@ -9,6 +9,12 @@ This sink is supporting these cases by letting you provide your own implementati
 public interface IHttpClient : IDisposable
 {
   /// <summary>
+  /// Configures the HTTP client.
+  /// </summary>
+  /// <param name="configuration">The application configuration properties.</param>
+  void Configure(IConfiguration configuration);
+
+  /// <summary>
   /// Sends a POST request to the specified Uri as an asynchronous operation.
   /// </summary>
   /// <param name="requestUri">The Uri the request is sent to.</param>
@@ -28,44 +34,89 @@ Lets start with the implementation. Below is the code required to authenticate t
 ```csharp
 public class BasicAuthenticatedHttpClient : IHttpClient
 {
-  private readonly HttpClient client;
+  private readonly HttpClient httpClient;
 
-  public BasicAuthenticatedHttpClient(string username, string password)
+  public BasicAuthenticatedHttpClient()
   {
-    if (username == null) throw new ArgumentNullException(nameof(username));
-    if (password == null) throw new ArgumentNullException(nameof(password));
-
-    client = CreateHttpClient(username, password);
+    httpClient = new HttpClient();
   }
 
-  public Task<HttpResponseMessage> PostAsync(string requestUri, HttpContent content) =>
-    client.PostAsync(requestUri, content);
-
-  public void Dispose() =>
-    client.Dispose();
-
-  private static HttpClient CreateHttpClient(string username, string password)
+  public void Configure(IConfiguration configuration)
   {
-    var client = new HttpClient();
+    var username = configuration["logServer:username"];
+    var password = configuration["logServer:password"];
 
-    var schema = "Basic";
-    var parameter = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{username}:{password}"));
+    httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+      "Basic",
+      Convert.ToBase64String(Encoding.UTF8.GetBytes($"{username}:{password}")));
+    }
 
-    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(schema, parameter);
+  public Task<HttpResponseMessage> PostAsync(string requestUri, HttpContent content) => httpClient.PostAsync(requestUri, content);
 
-    return client;
+  public void Dispose() => httpClient?.Dispose();
+}
+```
+
+### Configure sink using source code
+
+### Configure sink using application settings
+
+
+
+```json
+{
+  "logServer": {
+    "username": "<username>",
+    "password": "<password>"
   }
 }
 ```
 
+
+
 With the custom client in place, we specify it when configuring the sink.
 
 ```csharp
+var configuration = new ConfigurationBuilder()
+  .AddJsonFile("appsettings.json")
+  .Build();
+
 ILogger logger = new LoggerConfiguration()
   .WriteTo.Http(
-    "www.mylogs.com",
-    httpClient: new BasicAuthenticatedHttpClient("<username>", "<password>"))
+    "https://www.mylogs.com",
+    httpClient: new BasicAuthenticatedHttpClient(),
+    configuration: configuration)
   .CreateLogger();
 ```
 
 And now we are done, requests to the log server are basic authenticated!
+
+```json
+{
+  "logServer": {
+    "username": "<username>",
+    "password": "<password>"
+  },
+  "Serilog": {
+    "WriteTo": [
+      {
+        "Name": "Http",
+        "Args": {
+          "requestUri": "https://www.mylogs.com",
+          "httpClient": "MyNamespace.BasicAuthenticatedHttpClient, MyAssembly"
+        }
+      }
+    ]
+  }
+}
+```
+
+```csharp
+var configuration = new ConfigurationBuilder()
+  .AddJsonFile("appsettings.json")
+  .Build();
+
+var logger = new LoggerConfiguration()
+  .ReadFrom.Configuration(configuration)
+  .CreateLogger();
+```
