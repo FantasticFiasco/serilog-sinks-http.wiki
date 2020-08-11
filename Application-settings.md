@@ -14,6 +14,7 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 | `batchFormatter`           | `IBatchFormatter` | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
 | `restrictedToMinimumLevel` | `LogEventLevel`   | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
 | `httpClient`               | `IHttpClient`     | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `configuration`            | `Iconfiguration`  | N/A       | Parameter cannot be set in JSON | |
 
 ## Durable file size rolled HTTP sink
 
@@ -29,6 +30,7 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 | `batchFormatter`           | `IBatchFormatter` | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
 | `restrictedToMinimumLevel` | `LogEventLevel`   | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
 | `httpClient`               | `IHttpClient`     | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `configuration`            | `Iconfiguration`  | N/A       | Parameter cannot be set in JSON | |
 
 ## Durable time rolled HTTP sink
 
@@ -44,3 +46,4 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 | `batchFormatter`           | `IBatchFormatter` | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
 | `restrictedToMinimumLevel` | `LogEventLevel`   | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
 | `httpClient`               | `IHttpClient`     | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `configuration`            | `Iconfiguration`  | N/A       | Parameter cannot be set in JSON | |
