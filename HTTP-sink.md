@@ -5,7 +5,7 @@ The non-durable HTTP sink will send log events using HTTP POST over the network.
 ```csharp
 ILogger log = new LoggerConfiguration()
   .MinimumLevel.Verbose()
-  .WriteTo.Http("www.mylogs.com")
+  .WriteTo.Http("https://www.mylogs.com")
   .CreateLogger();
 
 log.Information("Logging {@Heartbeat} from {Computer}", heartbeat, computer);
@@ -21,7 +21,7 @@ Used in conjunction with [Serilog.Settings.Configuration](https://github.com/ser
       {
         "Name": "Http",
         "Args": {
-          "requestUri": "www.mylogs.com"
+          "requestUri": "https://www.mylogs.com"
         }
       }
     ]
