@@ -62,7 +62,7 @@ The custom HTTP client is implemented, lets continue with the sink configuration
 
 ### Configure sink using application settings
 
-Lets imagine you are defining the sinks in application settings. The glue between Serilog and the application settings is a NuGet package called [Serilog.Settings.Configuration](https://www.nuget.org/packages/Serilog.Settings.Configuration/). With the package added you can write the following code to configure the sink.
+Lets assume you are defining the sink in application settings. The glue between Serilog and the application settings is a NuGet package called [Serilog.Settings.Configuration](https://www.nuget.org/packages/Serilog.Settings.Configuration/). With the package added to your project you can write the following code to configure the sink.
 
 ```csharp
 var configuration = new ConfigurationBuilder()
@@ -74,9 +74,9 @@ var logger = new LoggerConfiguration()
   .CreateLogger();
 ```
 
-*Serilog.Settings.Configuration* will analyze the application settings, in this case a JSON file called `appsettings.json`, and create the sinks accordingly.
+*Serilog.Settings.Configuration* will analyze the application settings, in this case a JSON file called `appsettings.json`, and create the sink accordingly.
 
-To create a non-durable HTTP sink one has to write the following JSON to `appsettings.json`.
+Add the following JSON to `appsettings.json` in order to create a non-durable HTTP sink.
 
 ```json
 {
@@ -98,15 +98,15 @@ To create a non-durable HTTP sink one has to write the following JSON to `appset
 }
 ```
 
-`<username>` and `<password>` are placeholders for your log server credentials. Their keys are `logServer:username` and `logServer:password`, and you might remember them because they are defined in `BasicAuthenticatedHttpClient` as the source for the credentials.
+`<username>` and `<password>` are placeholders for your log server credentials. Their keys are `logServer:username` and `logServer:password`, and you might recognize them because they are defined in `BasicAuthenticatedHttpClient` as the source for the credentials.
 
-`<namespace>` and `<assembly>` are placeholders for the namespace and assembly name, and together with the class name they uniquely describe where to find the custom HTTP client.
+`<namespace>` and `<assembly>` are placeholders for the namespace and assembly name, and together with the class name they uniquely identify the custom HTTP client.
 
-That's it! We now have a custom HTTP client that supports basic authentication and a sink configuration defined using application settings. We're done, it's time for coffee.
+That's it! We now have a custom HTTP client that supports basic authentication and a sink configuration defined using application settings. We're done here, it's time for coffee.
 
 ### Configure sink using source code
 
-Lets imagine you are defining the sinks in source code. The following code will configure a non-duable HTTP sink to use a custom HTTP client.
+Lets assume you are defining the sink in source code. The following code will configure a non-durable HTTP sink to use a custom HTTP client.
 
 ```csharp
 var configuration = new ConfigurationBuilder()
@@ -121,7 +121,7 @@ ILogger logger = new LoggerConfiguration()
   .CreateLogger();
 ```
 
-The credentials required by `BasicAuthenticatedHttpClient` can be found in the application settings, called `appsettings.json`.
+The credentials required by `BasicAuthenticatedHttpClient` are stored in the application settings, in a file called `appsettings.json`.
 
 ```json
 {
@@ -134,4 +134,4 @@ The credentials required by `BasicAuthenticatedHttpClient` can be found in the a
 
 `<username>` and `<password>` are placeholders for your log server credentials. Their keys are `logServer:username` and `logServer:password`, and you might remember them because they are defined in `BasicAuthenticatedHttpClient` as the source for the credentials.
 
-That's it! We now have a custom HTTP client that supports basic authentication and a sink configuration defined in source code. We're done, it's time for coffee.
+That's it! We now have a custom HTTP client that supports basic authentication and a sink configuration defined in source code. We're done here, it's time for coffee.
