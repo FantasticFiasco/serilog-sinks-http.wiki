@@ -14,7 +14,7 @@ This means that Serilog itself, as well as its sinks, shouldn't throw exceptions
 
 Read [Debugging and Diagnostics](https://github.com/serilog/serilog/wiki/Debugging-and-Diagnostics) and [Reliability](https://github.com/serilog/serilog/wiki/Reliability) on Serilog wiki for more information.
 
-### My console application isn't sending the log events to the log server?
+### My console application isn't sending log events to the log server?
 
 Sending log events over the network is an asynchronous operation. Mainly because I/O is an extremely slow operation, but also since the sink is batching multiple log events into a single HTTP request.
 
@@ -31,3 +31,20 @@ Log.CloseAndFlush();
 ```
 
 Read [Lifecycle of Loggers](https://github.com/serilog/serilog/wiki/Lifecycle-of-Loggers) on Serilog wiki for more information.
+
+### Large sized log events aren't received by the log server, while ordinary sized log events are
+
+Classes responsible for batching a sequence of log events into a single payload that can be sent over the network are called [[batch formatters|Batch-formatters]]. The default batch formatter, `DefaultBatchFormatter`, is configured to drop log events that exceed 256KB. This value can be configured.
+
+```csharp
+// Lets increase the allowed payload size to 1MB. Setting it to null would
+// remove any limits on payload sizes.
+var defaultBatchFormatter = new DefaultBatchFormatter(ByteSize.MB);
+
+ILogger log = new LoggerConfiguration()
+  .WriteTo.Http(
+    "https://www.mylogs.com",
+    batchFormatter: defaultBatchFormatter)
+  .CreateLogger();
+```
+
