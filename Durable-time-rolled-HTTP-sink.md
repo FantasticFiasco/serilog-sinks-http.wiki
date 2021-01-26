@@ -7,7 +7,7 @@ The buffer files will use a rolling behavior defined by the time interval specif
 ```csharp
 ILogger log = new LoggerConfiguration()
   .MinimumLevel.Verbose()
-  .WriteTo.DurableHttpUsingTimeRolledBuffers("https://www.mylogs.com")
+  .WriteTo.DurableHttpUsingTimeRolledBuffers(requestUri: "https://www.mylogs.com")
   .CreateLogger();
 
 log.Information("Logging {@Heartbeat} from {Computer}", heartbeat, computer);

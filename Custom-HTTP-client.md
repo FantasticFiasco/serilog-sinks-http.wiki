@@ -115,7 +115,7 @@ var configuration = new ConfigurationBuilder()
 
 ILogger logger = new LoggerConfiguration()
   .WriteTo.Http(
-    "https://www.mylogs.com",
+    requestUri: "https://www.mylogs.com",
     httpClient: new BasicAuthenticatedHttpClient(),
     configuration: configuration)
   .CreateLogger();

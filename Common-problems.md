@@ -22,7 +22,7 @@ Before terminating the console application, make sure to flush Serilog.
 
 ```csharp
 ILogger log = new LoggerConfiguration()
-  .WriteTo.Http("https://www.mylogs.com")
+  .WriteTo.Http(requestUri: "https://www.mylogs.com")
   .CreateLogger();
 
 log.Information("Hello!");
@@ -43,7 +43,7 @@ var defaultBatchFormatter = new DefaultBatchFormatter(ByteSize.MB);
 
 ILogger log = new LoggerConfiguration()
   .WriteTo.Http(
-    "https://www.mylogs.com",
+    requestUri: "https://www.mylogs.com",
     batchFormatter: defaultBatchFormatter)
   .CreateLogger();
 ```

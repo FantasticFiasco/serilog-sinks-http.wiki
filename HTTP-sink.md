@@ -5,7 +5,7 @@ The non-durable HTTP sink will send log events using HTTP POST over the network.
 ```csharp
 ILogger log = new LoggerConfiguration()
   .MinimumLevel.Verbose()
-  .WriteTo.Http("https://www.mylogs.com")
+  .WriteTo.Http(requestUri: "https://www.mylogs.com")
   .CreateLogger();
 
 log.Information("Logging {@Heartbeat} from {Computer}", heartbeat, computer);
