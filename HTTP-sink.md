@@ -1,4 +1,8 @@
-The non-durable HTTP sink will send log events using HTTP POST over the network. A non-durable sink will lose data after a system or process restart.
+The non-durable HTTP sink will send log events using HTTP POST over the network. The log events are stored in memory in the case that the log server cannot be reached.
+
+The maximum number of log events stored in memory is configurable, and given that we reach this limit the sink will drop new log events in favour of keeping the old.
+
+A non-durable sink will lose data after a system or process restart.
 
 ## Example
 

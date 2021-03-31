@@ -1,6 +1,8 @@
-The durable HTTP sink will send log events using HTTP POST over the network. A durable sink will persist log events on disk before sending them, thus protecting against data loss after a system or process restart.
+The durable HTTP sink will send log events using HTTP POST over the network. The log events are always stored on disk in the case that the log server cannot be reached.
 
-The buffer files will use a rolling behavior defined by the file size specified in `bufferFileSizeLimitBytes`, i.e. a new buffer file is created when current has passed its limit. The maximum number of retained files is defined by `retainedBufferFileCountLimit`, and when that limit is reached the oldest file is dropped to make room for a new.
+The buffer files will use a rolling behavior defined by the file size specified in `bufferFileSizeLimitBytes`, i.e. a new buffer file is created when the current buffer file has reached its limit. The maximum number of retained files is defined by `retainedBufferFileCountLimit`, and when that limit is reached the oldest file is dropped to make room for a new.
+
+A durable sink will protect you against data loss after a system or process restart.
 
 ## Example
 
