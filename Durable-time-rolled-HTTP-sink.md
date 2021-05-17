@@ -1,4 +1,4 @@
-The durable HTTP sink will send log events using HTTP POST over the network. The log events are always stored on disk in the case that the log server cannot be reached.
+The durable HTTP sink will send log events using HTTP POST over the network. The log events are initially stored on disk to prevent data loss, and then periodically sent over the network to the log server.
 
 The buffer files will use a rolling behavior defined by the time interval specified in `bufferPathFormat`, i.e. a new buffer file is created every time a new interval is started. The maximum size of a buffer file is defined by `bufferFileSizeLimitBytes`, and when that limit is reached all new log events will be dropped until a new interval is started.
 
