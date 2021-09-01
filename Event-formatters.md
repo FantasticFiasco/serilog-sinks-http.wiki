@@ -1,6 +1,6 @@
 The event formatter is responsible for turning a single log event into a textual representation. It can serialize the log event into JSON, XML or anything else that matches the expectations of the receiving log server.
 
-The sink comes pre-loaded with four JSON based event formatters where `NormalRenderedTextFormatter` is the default. You can decide to configure your sink to use any of these four, or write your own by implementing `ITextFormatter`.
+The sink comes pre-loaded with five JSON based event formatters where `NormalRenderedTextFormatter` is the default. You can decide to configure your sink to use any of these five, or write your own by implementing `ITextFormatter`.
 
 ```csharp
 /// <summary>
