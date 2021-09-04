@@ -35,6 +35,12 @@ public interface IBatchFormatter
 }
 ```
 
+## Formatter types <!-- omit in toc -->
+
+- [Batch formatter 1 (default) - `DefaultBatchFormatter`](#batch-formatter-1-default---defaultbatchformatter)
+- [Batch formatter 2 - `ArrayBatchFormatter`](#batch-formatter-2---arraybatchformatter)
+- [Custom formatter](#custom-formatter)
+
 ## Batch formatter 1 (default) - `DefaultBatchFormatter`
 
 A sequence of log events are stored in a JSON object under a property called `events`. This formatter is inspired by the [Seq sink](https://github.com/serilog/serilog-sinks-seq).
@@ -57,4 +63,61 @@ A sequence of log events are stored as a JSON array. This formatter is compatibl
   { event n },
   { event n+1 }
 ]
+```
+
+## Custom formatter
+
+You can always implement your own custom formatter assuming none of the above are to your satisfaction. Let's implement a formatter that will produce the following JSON object.
+
+```
+{ event n }, { event n+1 }
+```
+
+As stated in the beginning of the document, we need to implement the `IBatchFormatter` interface. Let's also add some error handling given any arguments are null or the sequence of log events is empty. Our new formatter would look something like this.
+
+```csharp
+public class MyBatchFormatter : IBatchFormatter
+{
+  public void Format(IEnumerable<LogEvent> logEvents, ITextFormatter formatter, TextWriter output)
+  {
+    if (logEvents == null) throw new ArgumentNullException(nameof(logEvents));
+    if (formatter == null) throw new ArgumentNullException(nameof(formatter));
+
+    IEnumerable<string> formattedLogEvents = logEvents.Select(
+      logEvent =>
+      {
+        var writer = new StringWriter();
+        formatter.Format(logEvent, writer);
+        return writer.ToString();
+      });
+
+    Format(formattedLogEvents, output);
+  }
+
+  public void Format(IEnumerable<string> logEvents, TextWriter output)
+  {
+    if (logEvents == null) throw new ArgumentNullException(nameof(logEvents));
+    if (output == null) throw new ArgumentNullException(nameof(output));
+
+    // Abort if sequence of log events is empty
+    if (!logEvents.Any())
+    {
+      return;
+    }
+
+    var delimStart = string.Empty;
+
+    foreach (var logEvent in logEvents)
+    {
+      if (string.IsNullOrWhiteSpace(logEvent))
+      {
+        continue;
+      }
+
+      output.Write(delimStart);
+      output.Write(logEvent);
+      delimStart = ",";
+    }
+  }
+}
 ```

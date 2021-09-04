@@ -21,6 +21,15 @@ public interface ITextFormatter
 }
 ```
 
+## Formatter types <!-- omit in toc -->
+
+- [Event formatter 1 (default) - `NormalRenderedTextFormatter`](#event-formatter-1-default---normalrenderedtextformatter)
+- [Event formatter 2 - `NormalTextFormatter`](#event-formatter-2---normaltextformatter)
+- [Event formatter 3 - `CompactRenderedTextFormatter`](#event-formatter-3---compactrenderedtextformatter)
+- [Event formatter 4 - `CompactTextFormatter`](#event-formatter-4---compacttextformatter)
+- [Event formatter 5 - `NamespacedTextFormatter`](#event-formatter-5---namespacedtextformatter)
+- [Custom formatter](#custom-formatter)
+
 ## Event formatter 1 (default) - `NormalRenderedTextFormatter`
 
 The log event is normally formatted and the message template is rendered into a message. This is the most verbose formatting type and its network load is higher than the other options.
@@ -130,6 +139,58 @@ The message is rendered by default, but can be configured to be omitted.
         "Computer": "Workstation"
       }
     }
+  }
+}
+```
+
+## Custom formatter
+
+You can always implement your own custom formatter assuming none of the above are to your satisfaction. Let's implement a formatter that will produce the following JSON object.
+
+```json
+{
+  "Timestamp": "2016-11-03T00:09:11.4899425+01:00"
+}
+```
+
+As stated in the beginning of the document, we need to implement the `ITextFormatter` interface. Let's also add some error handling given anything fails during serialization. Our new formatter would look something like this.
+
+```csharp
+public class MyTextFormatter : ITextFormatter
+{
+  public void Format(LogEvent logEvent, TextWriter output)
+  {
+    try
+    {
+      var buffer = new StringWriter();
+      FormatContent(logEvent, buffer);
+
+      // If formatting was successful, write to output
+      output.WriteLine(buffer.ToString());
+    }
+    catch (Exception e)
+    {
+      LogNonFormattableEvent(logEvent, e);
+    }
+  }
+
+  private void FormatContent(LogEvent logEvent, TextWriter output)
+  {
+    if (logEvent == null) throw new ArgumentNullException(nameof(logEvent));
+    if (output == null) throw new ArgumentNullException(nameof(output));
+
+    output.Write("{\"Timestamp\":\"");
+    output.Write(logEvent.Timestamp.ToString("o"));
+    output.Write('}');
+  }
+
+  private static void LogNonFormattableEvent(LogEvent logEvent, Exception e)
+  {
+    SelfLog.WriteLine(
+      "Event at {0} with message template {1} could not be formatted into JSON and will be dropped: {2}",
+      logEvent.Timestamp.ToString("o"),
+      logEvent.MessageTemplate.Text,
+      e);
   }
 }
 ```
