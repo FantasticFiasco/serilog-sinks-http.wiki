@@ -4,46 +4,57 @@ The initiative from Microsoft to introduce [Microsoft.Extensions.Configuration](
 
 ## HTTP sink
 
-| Parameter name             | CLR type          | JSON type | JSON remarks | JSON example |
-| -------------------------- | ----------------- | --------- | ------------ | ------------ |
-| `requestUri`               | `string`          | `string`  |              |              |
-| `batchPostingLimit`        | `int`             | `integer` |              |              |
-| `queueLimit`               | `int`             | `integer` |              |              |
-| `period`                   | `TimeSpan`        | `string`  | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
-| `textFormatter`            | `ITextFormatter`  | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `batchFormatter`           | `IBatchFormatter` | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `restrictedToMinimumLevel` | `LogEventLevel`   | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
-| `httpClient`               | `IHttpClient`     | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `configuration`            | `Iconfiguration`  | N/A       | Parameter cannot be set in JSON | |
+| Parameter name             | CLR type           | JSON type | JSON remarks | JSON example |
+| -------------------------- | ------------------ | --------- | ------------ | ------------ |
+| `requestUri`               | `string`           | `string`  |              |              |
+| `queueLimitBytes`          | `long?`            | `number`  |              |              |
+| `logEventLimitBytes`       | `long?`            | `number`  |              |              |
+| `logEventsInBatchLimit`    | `int?`             | `number`  |              |              |
+| `batchSizeLimitBytes`      | `long?`            | `number`  |              |              |
+| `period`                   | `TimeSpan?`        | `string`  | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
+| `textFormatter`            | `ITextFormatter?`  | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `batchFormatter`           | `IBatchFormatter?` | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `restrictedToMinimumLevel` | `LogEventLevel`    | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
+| `httpClient`               | `IHttpClient?`     | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `configuration`            | `IConfiguration?`  | N/A       | Parameter cannot be set in JSON | |
 
 ## Durable file size rolled HTTP sink
-
-| Parameter name                 | CLR type          | JSON type | JSON remarks | JSON example |
-| ------------------------------ | ----------------- | --------- | ------------ | ------------ |
-| `requestUri`                   | `string`          | `string`  |              |              |
-| `bufferBaseFileName`           | `string`          | `string`  |              |              |
-| `bufferFileSizeLimitBytes`     | `long`            | `integer` |              |              |
-| `retainedBufferFileCountLimit` | `int`             | `integer` |              |              |
-| `batchPostingLimit`            | `int`             | `integer` |              |              |
-| `period`                   | `TimeSpan`        | `string`  | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
-| `textFormatter`            | `ITextFormatter`  | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `batchFormatter`           | `IBatchFormatter` | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `restrictedToMinimumLevel` | `LogEventLevel`   | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
-| `httpClient`               | `IHttpClient`     | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `configuration`            | `Iconfiguration`  | N/A       | Parameter cannot be set in JSON | |
-
-## Durable time rolled HTTP sink
 
 | Parameter name                 | CLR type           | JSON type | JSON remarks | JSON example |
 | ------------------------------ | ------------------ | --------- | ------------ | ------------ |
 | `requestUri`                   | `string`           | `string`  |              |              |
-| `bufferPathFormat`             | `string`           | `string`  |              |              |
-| `bufferFileSizeLimitBytes`     | `long`             | `integer` |              |              |
-| `retainedBufferFileCountLimit` | `int`              | `integer` |              |              |
-| `batchPostingLimit`            | `int`              | `integer` |              |              |
-| `period`                   | `TimeSpan`        | `string`  | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
-| `textFormatter`            | `ITextFormatter`  | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `batchFormatter`           | `IBatchFormatter` | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `restrictedToMinimumLevel` | `LogEventLevel`   | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
-| `httpClient`               | `IHttpClient`     | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
-| `configuration`            | `Iconfiguration`  | N/A       | Parameter cannot be set in JSON | |
+| `bufferBaseFileName`           | `string`           | `string`  |              |              |
+| `bufferFileSizeLimitBytes`     | `long?`            | `number`  |              |              |
+| `bufferFileShared`             | `bool`             | `boolean` |              |              |
+| `retainedBufferFileCountLimit` | `int?`             | `number`  |              |              |
+| `logEventLimitBytes`           | `long?`            | `number`  |              |              |
+| `logEventsInBatchLimit`        | `int?`             | `number`  |              |              |
+| `batchSizeLimitBytes`          | `long?`            | `number`  |              |              |
+| `period`                       | `TimeSpan?`        | `string`  | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
+| `textFormatter`                | `ITextFormatter?`  | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `batchFormatter`               | `IBatchFormatter?` | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `restrictedToMinimumLevel`     | `LogEventLevel`    | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
+| `httpClient`                   | `IHttpClient`      | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `configuration`                | `IConfiguration?`  | N/A       | Parameter cannot be set in JSON | |
+
+
+
+## Durable time rolled HTTP sink
+
+| Parameter name                 | CLR type                | JSON type | JSON remarks | JSON example |
+| ------------------------------ | ----------------------- | --------- | ------------ | ------------ |
+| `requestUri`                   | `string`                | `string`  |              |              |
+| `bufferBaseFileName`           | `string`                | `string`  |              |              |
+| `bufferRollingInterval`        | `BufferRollingInterval` | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Day"` |
+| `bufferFileSizeLimitBytes`     | `long?`                 | `number`  |              |              |
+| `bufferFileShared`             | `bool`                  | `boolean` |              |              |
+| `retainedBufferFileCountLimit` | `int?`                  | `number`  |              |              |
+| `logEventLimitBytes`           | `long?`                 | `number`  |              |              |
+| `logEventsInBatchLimit`        | `int?`                  | `number`  |              |              |
+| `batchSizeLimitBytes`          | `long?`                 | `number`  |              |              |
+| `period`                       | `TimeSpan?`             | `string`  | See [TimeSpan.Parse](https://docs.microsoft.com/dotnet/api/system.timespan.parse?view=netstandard-2.0#System_TimeSpan_Parse_System_String_) | `"00:00:02"` |
+| `textFormatter`                | `ITextFormatter?`       | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `batchFormatter`               | `IBatchFormatter?`      | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `restrictedToMinimumLevel`     | `LogEventLevel`         | `string`  | See [Enum.Parse](https://docs.microsoft.com/dotnet/api/system.enum.parse?view=netstandard-2.0#System_Enum_Parse_System_Type_System_String_) | `"Verbose"` |
+| `httpClient`                   | `IHttpClient?`          | `string`  | See [Type.GetType](https://docs.microsoft.com/dotnet/api/system.type.gettype?view=netstandard-2.0#System_Type_GetType_System_String_) | `"MyNamespace.MyClass, MyAssembly"` |
+| `configuration`                | `IConfiguration?`       | N/A       | Parameter cannot be set in JSON | |
