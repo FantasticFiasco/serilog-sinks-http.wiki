@@ -9,7 +9,7 @@ A non-durable sink will lose data after a system or process restart.
 ```csharp
 ILogger log = new LoggerConfiguration()
   .MinimumLevel.Verbose()
-  .WriteTo.Http(requestUri: "https://www.mylogs.com")
+  .WriteTo.Http(requestUri: "https://www.mylogs.com", queueLimitBytes: null)
   .CreateLogger();
 
 log.Information("Logging {@Heartbeat} from {Computer}", heartbeat, computer);
@@ -25,7 +25,8 @@ Used in conjunction with [Serilog.Settings.Configuration](https://github.com/ser
       {
         "Name": "Http",
         "Args": {
-          "requestUri": "https://www.mylogs.com"
+          "requestUri": "https://www.mylogs.com",
+          "queueLimitBytes": null
         }
       }
     ]
