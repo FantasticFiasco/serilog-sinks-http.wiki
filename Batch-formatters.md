@@ -109,7 +109,6 @@ public class MyBatchFormatter : IBatchFormatter
 }
 ```
 
-
 ## Custom formatter 2 - `DefaultBatchFormatter`
 
 A breaking change in v8 was the removal of `DefaultBatchFormatter`. Applications that relied on this batch formatter had to keep a copy of the class in their own codebase. This chapter, for future reference, contains the complete implementation of `DefaultBatchFormatter`, as it was defined in its latest official version.

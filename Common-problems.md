@@ -22,7 +22,7 @@ Before terminating the console application, make sure to flush Serilog.
 
 ```csharp
 ILogger log = new LoggerConfiguration()
-  .WriteTo.Http(requestUri: "https://www.mylogs.com")
+  .WriteTo.Http(requestUri: "https://www.mylogs.com", queueLimitBytes: null)
   .CreateLogger();
 
 log.Information("Hello!");
@@ -31,20 +31,3 @@ Log.CloseAndFlush();
 ```
 
 Read [Lifecycle of Loggers](https://github.com/serilog/serilog/wiki/Lifecycle-of-Loggers) on Serilog wiki for more information.
-
-### Large sized log events aren't received by the log server, while ordinary sized log events are
-
-Classes responsible for batching a sequence of log events into a single payload that can be sent over the network are called [[batch formatters|Batch-formatters]]. The default batch formatter, `DefaultBatchFormatter`, is configured to drop log events that exceed 256KB. This value can be configured.
-
-```csharp
-// Lets increase the allowed payload size to 1MB. Setting it to null would
-// remove any limits on payload sizes.
-var defaultBatchFormatter = new DefaultBatchFormatter(ByteSize.MB);
-
-ILogger log = new LoggerConfiguration()
-  .WriteTo.Http(
-    requestUri: "https://www.mylogs.com",
-    batchFormatter: defaultBatchFormatter)
-  .CreateLogger();
-```
-
