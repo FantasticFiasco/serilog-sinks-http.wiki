@@ -41,7 +41,7 @@ The following arguments are available when creating a HTTP sink.
 - `requestUri` - The URI the request is sent to.
 - `queueLimitBytes` - The maximum size, in bytes, of events stored in memory, waiting to be sent over the network. Specify `null` for no limit.
 - `logEventLimitBytes` - The maximum size, in bytes, for a serialized representation of a log event. Log events exceeding this size will be dropped. Specify `null` for no limit. Default value is `null`.
-- `logEventsInBatchLimit` - The maximum number of log events sent as a single batch over the network. Default value is 1000.
+- `logEventsInBatchLimit` - The maximum number of log events sent as a single batch over the network. Default value is `1000`.
 - `batchSizeLimitBytes` - The approximate maximum size, in bytes, for a single batch. The value is an approximation because only the size of the log events are considered. The extra characters added by the batch formatter, where the sequence of serialized log events are transformed into a payload, are not considered. Please make sure to accommodate for those.
 
   Another thing to mention is that although the sink does its best to optimize for this limit, if you decide to use an implementation of `IHttpClient` that is compressing the payload, e.g. `JsonGzipHttpClient`, this parameter describes the uncompressed size of the log events. The compressed size might be significantly smaller depending on the compression algorithm and the repetitiveness of the log events.
