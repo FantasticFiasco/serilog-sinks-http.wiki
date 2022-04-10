@@ -1,6 +1,6 @@
 The batch formatter is responsible for batching a sequence of log events into a single payload that can be sent over the network. It does not care about individual log event formatting but instead focuses on how these events are serialized together into a single HTTP request.
 
-The sink comes pre-loaded with two JSON based batch formatters where `DefaultBatchFormatter` is the default. You can decide to configure your sink to use any of these two, or write your own by implementing `IBatchFormatter`.
+The sink comes pre-loaded with one JSON based batch formatter named `ArrayBatchFormatter`. You can decide to configure your sink to use this batch formatter, or write your own by implementing `IBatchFormatter`.
 
 ```csharp
 /// <summary>
@@ -37,24 +37,11 @@ public interface IBatchFormatter
 
 ## Formatter types <!-- omit in toc -->
 
-- [Batch formatter 1 (default) - `DefaultBatchFormatter`](#batch-formatter-1-default---defaultbatchformatter)
-- [Batch formatter 2 - `ArrayBatchFormatter`](#batch-formatter-2---arraybatchformatter)
-- [Custom formatter](#custom-formatter)
+- [Batch formatter - `ArrayBatchFormatter`](#batch-formatter---arraybatchformatter)
+- [Custom formatter 1](#custom-formatter-1)
+- [Custom formatter 2 - `DefaultBatchFormatter`](#custom-formatter-2---defaultbatchformatter)
 
-## Batch formatter 1 (default) - `DefaultBatchFormatter`
-
-A sequence of log events are stored in a JSON object under a property called `events`. This formatter is inspired by the [Seq sink](https://github.com/serilog/serilog-sinks-seq).
-
-```json
-{
-  "events": [
-    { event n },
-    { event n+1 }
-  ]
-}
-```
-
-## Batch formatter 2 - `ArrayBatchFormatter`
+## Batch formatter - `ArrayBatchFormatter`
 
 A sequence of log events are stored as a JSON array. This formatter is compatible with the Logstash HTTP input plugin configured to use the JSON codec.
 
@@ -65,9 +52,9 @@ A sequence of log events are stored as a JSON array. This formatter is compatibl
 ]
 ```
 
-## Custom formatter
+## Custom formatter 1
 
-You can always implement your own custom formatter assuming none of the above are to your satisfaction. Let's implement a formatter that will produce the following JSON object.
+You can always implement your own custom formatter assuming `ArrayBatchFormatter` isn't to your satisfaction. Let's implement a formatter that will produce the following JSON object.
 
 ```
 { event n }, { event n+1 }
@@ -120,4 +107,55 @@ public class MyBatchFormatter : IBatchFormatter
     }
   }
 }
+```
+
+## Custom formatter 2 - `DefaultBatchFormatter`
+
+A breaking change in v8 was the removal of `DefaultBatchFormatter`. Applications that relied on this batch formatter had to keep a copy of the class in their own codebase. This chapter, for future reference, contains the complete implementation of `DefaultBatchFormatter`, as it was defined in its latest official version.
+
+A sequence of log events are stored in a JSON object under a property called `events`. This formatter is inspired by the [Seq sink](https://github.com/serilog/serilog-sinks-seq).
+
+```json
+{
+  "events": [
+    { event n },
+    { event n+1 }
+  ]
+}
+```
+
+```csharp
+public class DefaultBatchFormatter : IBatchFormatter
+{
+    public void Format(IEnumerable<string> logEvents, TextWriter output)
+    {
+        if (logEvents == null) throw new ArgumentNullException(nameof(logEvents));
+        if (output == null) throw new ArgumentNullException(nameof(output));
+
+        // Abort if sequence of log events is empty
+        if (!logEvents.Any())
+        {
+            return;
+        }
+
+        output.Write("{\"events\":[");
+
+        var delimStart = string.Empty;
+
+        foreach (var logEvent in logEvents)
+        {
+            if (string.IsNullOrWhiteSpace(logEvent))
+            {
+                continue;
+            }
+
+            output.Write(delimStart);
+            output.Write(logEvent);
+            delimStart = ",";
+        }
+
+        output.Write("]}");
+    }
+}
+
 ```
