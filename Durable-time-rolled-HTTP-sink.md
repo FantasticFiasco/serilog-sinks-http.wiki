@@ -38,7 +38,7 @@ Used in conjunction with [Serilog.Settings.Configuration](https://github.com/ser
 The following arguments are available when creating a durable HTTP sink using time rolled buffers.
 
 - `requestUri` - The URI the request is sent to.
-- `bufferBaseFileName` - The relative or absolute path for a set of files that will be used to buffer events until they can be successfully transmitted across the network. Individual files will be created using the pattern `bufferBaseFileName*.txt`, which should not clash with any other file names in the same directory. Default value is `Buffer`.
+- `bufferBaseFileName` - The relative or absolute path for a set of files that will be used to buffer events until they can be successfully transmitted across the network. Individual files will be created using the pattern `bufferBaseFileName-*.txt`, which should not clash with any other file names in the same directory. Default value is `Buffer`.
 - `bufferRollingInterval` - The interval at which the buffer files are rotated. Default value is `Day`.
 - `bufferFileSizeLimitBytes` - The approximate maximum size, in bytes, to which a buffer file for a specific time interval will be allowed to grow. By default no limit will be applied.
 - `bufferFileShared` - Allow the buffer file to be shared by multiple processes. Default value is `false`.
