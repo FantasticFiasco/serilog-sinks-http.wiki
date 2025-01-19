@@ -40,6 +40,8 @@ The log event is normally formatted and the message template is rendered into a 
   "Level": "Information",
   "MessageTemplate": "Logging {@Heartbeat} from {Computer}",
   "RenderedMessage": "Logging { UserName: \"Mike\", UserDomainName: \"Home\" } from \"Workstation\"",
+  "TraceId": "8feaddac8f663113b19488ef2824b416",
+  "SpanId": "0caf323920535f7d",
   "Properties": {
     "Heartbeat": {
       "UserName": "Mike",
@@ -59,6 +61,8 @@ The log event is normally formatted and its data normalized. The lack of a rende
   "Timestamp": "2016-11-03T00:09:11.4899425+01:00",
   "Level": "Information",
   "MessageTemplate": "Logging {@Heartbeat} from {Computer}",
+  "TraceId": "8feaddac8f663113b19488ef2824b416",
+  "SpanId": "0caf323920535f7d",
   "Properties": {
     "Heartbeat": {
       "UserName": "Mike",
@@ -84,6 +88,8 @@ The compact formatter adheres to the following rules:
   "@t": "2016-11-03T00:09:11.4899425+01:00",
   "@mt": "Logging {@Heartbeat} from {Computer}",
   "@m":"Logging { UserName: \"Mike\", UserDomainName: \"Home\" } from \"Workstation\"",
+  "@tr": "8feaddac8f663113b19488ef2824b416",
+  "@sp": "0caf323920535f7d",
   "Heartbeat": {
     "UserName": "Mike",
     "UserDomainName": "Home"
@@ -106,6 +112,8 @@ The compact formatter adheres to the following rules:
 {
   "@t": "2016-11-03T00:09:11.4899425+01:00",
   "@mt": "Logging {@Heartbeat} from {Computer}",
+  "@tr": "8feaddac8f663113b19488ef2824b416",
+  "@sp": "0caf323920535f7d",
   "Heartbeat": {
     "UserName": "Mike",
     "UserDomainName": "Home"
@@ -128,6 +136,8 @@ The message is rendered by default, but can be configured to be omitted.
   "Level": "Information",
   "MessageTemplate": "Logging {@Heartbeat} from {Computer}",
   "RenderedMessage": "Logging { UserName: \"Mike\", UserDomainName: \"Home\" } from \"Workstation\"",
+  "TraceId": "8feaddac8f663113b19488ef2824b416",
+  "SpanId": "0caf323920535f7d",
   "Properties": {
     "ThreadId": 1234,
     "Foo": {
