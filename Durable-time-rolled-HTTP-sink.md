@@ -55,5 +55,6 @@ The following arguments are available when creating a durable HTTP sink using ti
 - `textFormatter` - The formatter rendering individual log events into text, for example JSON. Default value is `NormalRenderedTextFormatter`.
 - `batchFormatter` - The formatter batching multiple log events into a payload that can be sent over the network. Default value is `ArrayBatchFormatter`.
 - `restrictedToMinimumLevel` - The minimum level for events passed through the sink. Ignored when `levelSwitch` is specified. Default value is `LevelAlias.Minimum`.
+- `levelSwitch` - A switch allowing the pass-through minimum level to be changed at runtime.
 - `httpClient` - A custom `IHttpClient` implementation. Default value is `JsonHttpClient`.
 - `configuration` - Configuration passed to `httpClient`. Parameter is either manually specified when configuring the sink in source code or automatically passed in when configuring the sink using [Serilog.Settings.Configuration](https://www.nuget.org/packages/Serilog.Settings.Configuration).
