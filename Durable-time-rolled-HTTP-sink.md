@@ -51,6 +51,7 @@ The following arguments are available when creating a durable HTTP sink using ti
 
   Default value is `null`.
 - `period` - The time to wait between checking for event batches. Default value is 2 seconds.
+- `flushOnClose` - Whether to send the log events stored in memory during the sink's disposal, thus ensuring that all generated log event are sent to the log server before sink closes. Default value is `true`.
 - `textFormatter` - The formatter rendering individual log events into text, for example JSON. Default value is `NormalRenderedTextFormatter`.
 - `batchFormatter` - The formatter batching multiple log events into a payload that can be sent over the network. Default value is `ArrayBatchFormatter`.
 - `restrictedToMinimumLevel` - The minimum level for events passed through the sink. Default value is `LevelAlias.Minimum`.
